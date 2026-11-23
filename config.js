@@ -12,7 +12,7 @@ window.PEME_CONFIG = {
   submissionDeadlineDisplay: "À annoncer", // Date limite de soumission des résumés
   programmeReleaseDisplay: "À annoncer", // Publication du programme définitif
   registrationUrl: "",             // Ex. : "https://forms.gle/...."
-  submissionUrl: "",               // Ex. : "https://forms.gle/...."
+  submissionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdTaC6QeWI-NmsfabBtFqmSTHGDS5Kz1OLnTysLvk5a7tjHbw/viewform",               // Ex. : "https://forms.gle/...."
   programmeUrl: "",               // Lien vers le PDF du programme officiel, une fois disponible
   contactEmail: ""                 // Ex. : "contact@votre-etablissement.ma"
 };

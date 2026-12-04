@@ -1,105 +1,75 @@
 (() => {
-  "use strict";
+  'use strict';
   const config = window.PEME_CONFIG || {};
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".navigation");
-  const toast = document.querySelector("#toast");
+  const menu = document.querySelector('#navigation');
+  const menuButton = document.querySelector('.menu-toggle');
+  const toast = document.querySelector('#toast');
   let toastTimer;
-
-  for (const element of document.querySelectorAll("[data-config]")) {
-    const key = element.dataset.config;
-    if (typeof config[key] === "string" && config[key].trim()) {
-      element.textContent = config[key].trim();
-    }
+  for (const element of document.querySelectorAll('[data-config]')) {
+    const value = config[element.dataset.config];
+    if (typeof value === 'string' && value.trim()) element.textContent = value.trim();
   }
-
-  function validHttpUrl(value) {
-    if (typeof value !== "string" || !value.trim()) return null;
+  function resourceUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) return null;
     try {
       const url = new URL(value.trim(), document.baseURI);
       const localPdf = /^documents\/[a-z0-9-]+\.pdf$/i.test(value.trim());
-      if (url.protocol === "file:" && document.location.protocol === "file:" && localPdf) return url.href;
-      return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+      if (url.protocol === 'file:' && location.protocol === 'file:' && localPdf) return url.href;
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
     } catch { return null; }
   }
-
   function notify(message) {
     if (!toast) return;
     toast.textContent = message;
     toast.hidden = false;
-    toast.classList.add("toast-visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove("toast-visible");
-      toast.hidden = true;
-    }, 4600);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
   }
-
-  for (const link of document.querySelectorAll("[data-link]")) {
+  for (const link of document.querySelectorAll('[data-link]')) {
     const key = link.dataset.link;
-    const url = validHttpUrl(config[key]);
-    const statuses = document.querySelectorAll(`[data-status="${key}"]`);
-    const documentLink = key === "programmeUrl" || key === "callForPapersUrl";
+    const url = resourceUrl(config[key]);
     if (url) {
       link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      for (const status of statuses) {
-        status.textContent = documentLink ? "Document disponible" : "Formulaire disponible";
-        status.classList.add("status-open");
-      }
+      if (!link.hasAttribute('download')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
     } else {
-      link.href = key === "programmeUrl" ? "#programme" : key === "callForPapersUrl" ? "#appel" : "#participer";
-      link.classList.add("is-unavailable");
-      link.addEventListener("click", (event) => {
+      link.classList.add('is-unavailable');
+      link.setAttribute('aria-disabled', 'true');
+      link.addEventListener('click', event => {
         event.preventDefault();
-        notify(documentLink ? "Le document sera publié après validation par les organisateurs." : "Le formulaire n'est pas encore disponible. Le lien sera activé après validation par les organisateurs.");
+        notify(key.endsWith('PapersUrl') || key === 'programmeUrl' ? 'Le document sera disponible prochainement.' : 'Le formulaire sera disponible prochainement.');
       });
     }
   }
-
-  const contactValue = document.querySelector("#contact-value");
-  const contactEmail = (config.contactEmail || "").trim();
-  if (contactValue && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
-    const emailLink = document.createElement("a");
-    emailLink.href = `mailto:${contactEmail}`;
-    emailLink.id = "contact-value";
-    emailLink.textContent = contactEmail;
-    contactValue.replaceWith(emailLink);
+  const contact = document.querySelector('#contact-value');
+  const email = typeof config.contactEmail === 'string' ? config.contactEmail.trim() : '';
+  if (contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const link = document.createElement('a');
+    link.href = 'mailto:' + email;
+    link.className = 'text-link';
+    link.textContent = email;
+    contact.replaceChildren(link);
   }
-  const copyright = document.querySelector("#copyright-year");
-  if (copyright) copyright.textContent = String(new Date().getFullYear());
-
   function closeMenu() {
-    nav?.classList.remove("nav-open");
-    menuButton?.setAttribute("aria-expanded", "false");
-    menuButton?.setAttribute("aria-label", "Ouvrir le menu");
+    menu?.classList.remove('nav-open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute('aria-label', 'Ouvrir le menu');
   }
-  menuButton?.addEventListener("click", () => {
-    const isOpen = nav?.classList.toggle("nav-open") ?? false;
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
+  menuButton?.setAttribute('aria-label', 'Ouvrir le menu');
+  menuButton?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('nav-open') || false;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   });
-  nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
-  document.addEventListener("click", e => {
-    if (nav && menuButton && !nav.contains(e.target) && !menuButton.contains(e.target)) closeMenu();
+  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', event => {
+    if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
   });
-
-  const sectionLinks = [...document.querySelectorAll(".sidebar-links a")];
-  const sections = sectionLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of sectionLinks) {
-          const active = link.getAttribute("href") === `#${entry.target.id}`;
-          link.classList.toggle("is-active", active);
-          if (active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        }
-      }
-    }, { rootMargin: "-100px 0px -50% 0px", threshold: 0 });
-    sections.forEach(section => observer.observe(section));
+  const year = document.querySelector('#copyright-year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  if (document.body.dataset.page === 'home') {
+    const formerSections = { '#programme': 'programme.html', '#appel': 'appel.html', '#dates': 'informations.html#dates', '#infos': 'informations.html#lieu', '#contact': 'informations.html#contact' };
+    const destination = formerSections[location.hash];
+    if (destination) location.replace(new URL(destination, document.baseURI).href);
   }
 })();

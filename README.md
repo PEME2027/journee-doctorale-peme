@@ -1,69 +1,31 @@
-# Journée doctorale PEME — thème conférence clair
+# Journée doctorale PEME 2027
 
-Présentation claire du site de la Journée doctorale du laboratoire PEME, ENSA Khouribga. Site statique, responsive, sans abonnement ni dépendance à installer. La navigation par rubriques s'inspire du site de conférence AMT 2026 ; le contenu PEME reste propre à l'événement.
+Site statique en français, publié sur https://peme2027.github.io/journee-doctorale-peme/ .
 
-## 1. Tester le site sur votre ordinateur
+## Organisation
 
-Ouvrir `index.html` avec Chrome, Firefox ou Edge. Le site fonctionne sans serveur.
+- index.html : accueil et inscription ;
+- programme.html : programme prévisionnel, matin et après-midi ;
+- appel.html : axes scientifiques et soumission ;
+- informations.html : lieu, échéances et contact ;
+- comites.html : comité d’organisation et comité scientifique ;
+- documents/ : programme et appel à communications d’origine en anglais ;
+- assets/ : logo ENSA et icône ;
+- styles.css : présentation commune ;
+- script.js : navigation mobile, liens configurables et compatibilité des anciens liens ;
+- config.js : édition, dates, formulaires, documents et contact.
 
-## 2. Personnaliser les informations
+## Consulter et modifier
 
-Ouvrir `config.js` avec le Bloc-notes ou VS Code et modifier :
+Ouvrir index.html dans un navigateur. Aucun serveur ni installation n’est nécessaire.
+Modifier les informations validées dans config.js. Les dates de soumission et de notification, les durées, la longueur du résumé et le contact restent à confirmer. Les réponses des participants sont recueillies dans les deux Google Forms ; aucune réponse n’est enregistrée dans le dépôt public.
 
-- `edition` : édition affichée sur le site ;
-- `eventDateDisplay` : date officielle, après validation ;
-- `registrationOpenDisplay` : statut des inscriptions ;
-- `submissionDeadlineDisplay` : date limite de soumission des résumés ;
-- `programmeReleaseDisplay` : disponibilité du programme ;
-- `acceptanceNotificationDisplay` : notification d’acceptation ;
-- `registrationUrl` : adresse HTTPS du formulaire d'inscription ;
-- `submissionUrl` : adresse HTTPS du formulaire de dépôt ;
-- `programmeUrl` : chemin du programme prévisionnel (PDF) ;
-- `callForPapersUrl` : chemin de l’appel à communications (PDF) ;
-- `contactEmail` : e-mail officiel de l'organisation.
+Les horaires figurent dans programme.html, les axes dans appel.html et les noms des comités dans comites.html. Les PDF fournis restent inchangés dans documents/. Après une modification des styles, du script ou de la configuration, actualiser le paramètre de version des trois ressources dans les cinq pages HTML pour éviter une ancienne copie en cache.
 
-Les deux formulaires Google Forms sont reliés au site. Leurs réponses sont recueillies sur Google Forms. Une valeur vide dans `config.js` désactive le lien correspondant.
+## Mettre à jour GitHub Pages
 
-Pour modifier les textes ou le programme prévisionnel, modifier `index.html`. Pour modifier les couleurs ou le style, modifier `styles.css`. Le logo de l'ENSA Khouribga est inclus dans `assets/ensa-khouribga.jpg`, tel que publié sur le site de conférence de l'école. L'icône P de l'onglet est une icône de l'événement, distincte du logo institutionnel. Voir `SOURCES.md` pour la provenance.
+Dans le dépôt PEME2027/journee-doctorale-peme, déposer le contenu de ce dossier à la racine, avec les cinq pages HTML et les dossiers assets/ et documents/. Ne pas déposer seulement l’archive ZIP. Valider les modifications sur main. La publication conserve la configuration main / (root).
 
-## 3. Publier gratuitement avec GitHub Pages
+Les anciens liens vers #programme, #appel, #dates, #infos et #contact ouvrent la rubrique correspondante. #apropos et #participer restent sur l’accueil.
 
-1. Se connecter sur https://github.com et créer un dépôt **public**, par exemple `journee-doctorale-peme`.
-2. Dans le dépôt, cliquer sur **Add file > Upload files**.
-3. Déposer **le contenu du dossier extrait** (fichiers `index.html`, `config.js`, `styles.css`, `script.js` et dossiers `assets/` et `documents/`) à la racine du dépôt. Pour mettre à jour le site existant, remplacer les fichiers de mêmes noms. Ne pas déposer seulement le fichier ZIP.
-4. Valider avec **Commit changes**.
-5. Ouvrir **Settings > Pages**.
-6. Sous **Build and deployment**, choisir **Deploy from a branch** puis la branche **main**, dossier **/(root)** et cliquer sur **Save**.
-7. Une fois publié, le site prendra une adresse du type `https://VOTRE-PSEUDO.github.io/journee-doctorale-peme/`.
-
-Doc officielle : https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
-**Attention :** sur GitHub Free, le dépôt du site est public. N'y ajouter aucun fichier de soumission, mot de passe ou donnée personnelle de participant.
-
-## 4. Créer les formulaires
-
-Sur https://forms.google.com, créer :
-
-- un formulaire d'inscription (nom, établissement, e-mail, statut, etc.) ;
-- un formulaire de soumission (titre, auteurs, affiliation, résumé, domaine, etc.).
-
-Récupérer leurs liens de partage et les placer dans `config.js`. Si vous activez le **téléversement de fichiers** dans Google Forms, les personnes qui soumettent seront généralement tenues de se connecter à un compte Google. Vous pouvez utiliser un champ texte pour le résumé ou une autre solution de dépôt si cet accès pose problème. Vérifiez la politique de conservation et d'accès aux données de votre établissement avant d'ouvrir les formulaires.
-
-## 5. Fichiers
-
-- `index.html` : pages et sections du site ;
-- `styles.css` : interface responsive ;
-- `script.js` : navigation et liens configurables ;
-- `config.js` : informations à personnaliser ;
-- `assets/favicon.svg` : icône PEME de l'onglet ;
-- `assets/ensa-khouribga.jpg` : logo institutionnel de l'école ;
-- `assets/science-banner.svg` : illustration scientifique originale ;
-- `documents/programme-peme-2027-en.pdf` : programme prévisionnel fourni, en anglais ;
-- `documents/call-for-papers-peme-2027-en.pdf` : appel à communications fourni, en anglais ;
-- `LISEZ-MOI.txt` : guide rapide de mise à jour ;
-- `SOURCES.md` : référence visuelle et provenance du logo ;
-- `.nojekyll` : évite les traitements Jekyll inutiles.
-
-## 6. Vérifications avant diffusion
-
-Date, nom complet du laboratoire, comité d'organisation, programme définitif, règles de soumission, date limite, accessibilité des liens, e-mail de contact, identité institutionnelle et autorisation de publier les logos. Le programme du 15 mars 2027 et l’appel à communications proviennent des PDF fournis par l’organisation. Les PDF originaux sont conservés sans modification. Les durées, la longueur du résumé, les échéances et le contact restent à confirmer ; les intervenants, modérateurs et salles seront ajoutés ultérieurement.
+Voir SOURCES.md pour l’origine des documents, du logo et les références de composition.

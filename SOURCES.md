@@ -11,3 +11,7 @@ Sources consultées le 6 novembre 2026. Le logo reste un élément de l'identit�
 ## Programme et appel à communications
 
 Documents en anglais fournis par l’organisation le 4 décembre 2026, conservés sans modification dans `documents/`. Les horaires, axes scientifiques et comités du site reprennent ces documents. Les éléments provisoires ou contradictoires (durées, longueur de résumé, échéances, contact) sont indiqués à confirmer.
+
+## Refonte de la navigation et de la présentation (4 décembre 2026)
+
+L’organisation conventionnelle des sites de conférence AMT 2026 (https://amt.ma/amt2026) et ACM CHI 2026 (https://chi2026.acm.org/home/ et https://chi2026.acm.org/schedule/) a été consultée : accueil, programme et informations scientifiques dans des rubriques dédiées. La composition PEME est originale ; aucun nom, date, tarif, contenu scientifique ou visuel de ces événements n’est repris. L’ancienne bannière abstraite et la navigation latérale ont été retirées de l’interface.

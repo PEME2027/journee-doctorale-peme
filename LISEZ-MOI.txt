@@ -5,7 +5,7 @@ Ouvrez index.html dans votre navigateur. Tous les éléments graphiques sont inc
 
 2. METTRE À JOUR LE SITE SUR GITHUB
 Dans votre dépôt journee-doctorale-peme, choisissez Add file > Upload files.
-Glissez le CONTENU de ce dossier, y compris le dossier assets, dans la page.
+Glissez le CONTENU de ce dossier, y compris les dossiers assets et documents, dans la page.
 index.html doit être directement à la racine du dépôt, pas dans un sous-dossier.
 Validez avec Commit changes. La configuration GitHub Pages reste main / (root).
 La nouvelle version remplacera les fichiers de mêmes noms et sera publiée par GitHub Pages.
@@ -19,14 +19,17 @@ Ouvrez config.js dans un éditeur de texte et modifiez uniquement les valeurs en
 - programmeReleaseDisplay : date de publication du programme ;
 - registrationUrl : lien du formulaire d'inscription ;
 - submissionUrl : lien du formulaire de soumission ;
-- programmeUrl : lien du programme PDF ;
+- programmeUrl : chemin du programme PDF ;
+- callForPapersUrl : chemin de l’appel à communications PDF ;
+- acceptanceNotificationDisplay : notification d’acceptation ;
 - contactEmail : adresse de contact de l'organisation.
 
 Les liens vides affichent un message d'indisponibilité. Aucune inscription ou soumission n'est simulée. Aucun renseignement personnel de participant ne doit être enregistré dans les fichiers publics du site.
 
 4. PERSONNALISER LE CONTENU
 index.html contient les textes et rubriques. styles.css définit la présentation.
-Le programme est un aperçu indicatif : aucun horaire, intervenant ou comité n'est inventé.
+Le programme prévisionnel et l’appel à communications sont intégrés à partir des deux PDF fournis. Les PDF originaux sont conservés dans documents/.
+Les durées, la longueur du résumé, les échéances et le contact restent à confirmer.
 Les nouveaux noms d'intervenants, dates et modalités pourront être ajoutés une fois confirmés.
 
 5. IDENTITÉ VISUELLE

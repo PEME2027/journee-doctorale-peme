@@ -6,13 +6,15 @@
  * N'ajoutez jamais de données personnelles de participants dans ce fichier.
  */
 window.PEME_CONFIG = {
-  edition: "2026–2027",
-  eventDateDisplay: "À confirmer",  // Ex. : "15 mai 2027", une fois la date officielle validée
-  registrationOpenDisplay: "À annoncer", // Date d'ouverture des inscriptions
-  submissionDeadlineDisplay: "À annoncer", // Date limite de soumission des résumés
-  programmeReleaseDisplay: "À annoncer", // Publication du programme définitif
+  edition: "2027",
+  eventDateDisplay: "15 mars 2027",  // Ex. : "15 mai 2027", une fois la date officielle validée
+  registrationOpenDisplay: "Formulaire disponible", // Statut des inscriptions
+  submissionDeadlineDisplay: "À confirmer", // Date limite de soumission des résumés
+  programmeReleaseDisplay: "Disponible", // Disponibilité du programme prévisionnel
   registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfTgPUeoO3k35D5r-PGYZcGeNHrVNcSN0Kkrio3qhPA9agc2A/viewform",             // Ex. : "https://forms.gle/...."
   submissionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdTaC6QeWI-NmsfabBtFqmSTHGDS5Kz1OLnTysLvk5a7tjHbw/viewform",               // Ex. : "https://forms.gle/...."
-  programmeUrl: "",               // Lien vers le PDF du programme officiel, une fois disponible
+  programmeUrl: "documents/programme-peme-2027-en.pdf",               // PDF du programme prévisionnel
+  callForPapersUrl: "documents/call-for-papers-peme-2027-en.pdf",
+  acceptanceNotificationDisplay: "À confirmer",
   contactEmail: ""                 // Ex. : "contact@votre-etablissement.ma"
 };

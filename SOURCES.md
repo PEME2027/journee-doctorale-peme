@@ -7,3 +7,7 @@
 - `assets/favicon.svg` : icône PEME originale, distincte du logo de l'école.
 
 Sources consultées le 6 novembre 2026. Le logo reste un élément de l'identité de l'établissement ; l'intégration ne constitue pas une validation officielle du contenu de l'événement.
+
+## Programme et appel à communications
+
+Documents en anglais fournis par l’organisation le 4 décembre 2026, conservés sans modification dans `documents/`. Les horaires, axes scientifiques et comités du site reprennent ces documents. Les éléments provisoires ou contradictoires (durées, longueur de résumé, échéances, contact) sont indiqués à confirmer.

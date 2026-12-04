@@ -16,7 +16,9 @@
   function validHttpUrl(value) {
     if (typeof value !== "string" || !value.trim()) return null;
     try {
-      const url = new URL(value.trim());
+      const url = new URL(value.trim(), document.baseURI);
+      const localPdf = /^documents\/[a-z0-9-]+\.pdf$/i.test(value.trim());
+      if (url.protocol === "file:" && document.location.protocol === "file:" && localPdf) return url.href;
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
     } catch { return null; }
   }
@@ -37,20 +39,21 @@
     const key = link.dataset.link;
     const url = validHttpUrl(config[key]);
     const statuses = document.querySelectorAll(`[data-status="${key}"]`);
+    const documentLink = key === "programmeUrl" || key === "callForPapersUrl";
     if (url) {
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       for (const status of statuses) {
-        status.textContent = key === "programmeUrl" ? "Programme disponible" : "Formulaire disponible";
+        status.textContent = documentLink ? "Document disponible" : "Formulaire disponible";
         status.classList.add("status-open");
       }
     } else {
-      link.href = key === "programmeUrl" ? "#programme" : "#participer";
+      link.href = key === "programmeUrl" ? "#programme" : key === "callForPapersUrl" ? "#appel" : "#participer";
       link.classList.add("is-unavailable");
       link.addEventListener("click", (event) => {
         event.preventDefault();
-        notify(key === "programmeUrl" ? "Le programme définitif sera publié après validation par les organisateurs." : "Le formulaire n'est pas encore disponible. Le lien sera activé après validation par les organisateurs.");
+        notify(documentLink ? "Le document sera publié après validation par les organisateurs." : "Le formulaire n'est pas encore disponible. Le lien sera activé après validation par les organisateurs.");
       });
     }
   }

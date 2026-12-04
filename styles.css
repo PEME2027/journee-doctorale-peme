@@ -551,3 +551,8 @@ h2 em { color: #4d7a90; font-style: normal; }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Date et lieu dans la note latérale. */
+.sidebar-note { display: block; }
+.sidebar-note strong { display: block; }
+.sidebar-note p { margin-top: .5rem; }
